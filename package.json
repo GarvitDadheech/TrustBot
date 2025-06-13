@@ -1,0 +1,46 @@
+{
+  "name": "trustbot",
+  "version": "1.0.0",
+  "description": "Twitter bot that analyzes account trustworthiness",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn src/index.ts",
+    "lint": "eslint 'src/**/*.ts'",
+    "test": "jest",
+    "generate-tokens": "ts-node src/scripts/generateTokens.ts",
+    "verify-tokens": "ts-node src/scripts/verifyTokens.ts"
+  },
+  "keywords": [
+    "twitter",
+    "bot",
+    "trust",
+    "analysis",
+    "solana"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@types/morgan": "^1.9.10",
+    "axios": "^1.9.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "morgan": "^1.10.0",
+    "oauth-1.0a": "^2.2.6"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.6",
+    "@types/node": "^20.8.10",
+    "@typescript-eslint/eslint-plugin": "^6.9.0",
+    "@typescript-eslint/parser": "^6.9.0",
+    "eslint": "^8.52.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.5.3",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.2.2"
+  }
+}

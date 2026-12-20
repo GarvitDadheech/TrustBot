@@ -28,9 +28,13 @@ export async function fetchUserLastTweets(
 
     logger.info(`Fetching last tweets for ${username}`);
 
+    const baseUrl = (
+      process.env.TWITTER_API_URL || "https://api.twitterapi.io"
+    ).replace(/\/+$/, "");
     const options = {
       method: "GET",
-      url: "https://api.twitterapi.io/twitter/user/last_tweets",
+      url: `${baseUrl}/twitter/user/last_tweets`,
+      maxRedirects: 0, // Never forward the read key to a redirect target.
       params: {
         userName: username,
         count: 20, // Get last 20 tweets
@@ -75,7 +79,13 @@ export async function fetchUserLastTweets(
     logger.warn(`Failed to get tweets for ${username}:`, response.data);
     return null;
   } catch (error) {
-    logger.error(`Error fetching tweets for ${username}:`, error);
+    // Axios errors include the request headers.
+    const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+    logger.error(
+      status === 410
+        ? "Tweet endpoint retired (HTTP 410). Check TWITTER_API_URL and its key."
+        : `Error fetching tweets for ${username}`,
+    );
     return null;
   }
 }

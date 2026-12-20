@@ -73,8 +73,8 @@ trustbot/
 ### Environment Variables
 
 - `PORT`: Server port (default: 3000)
-- `TWITTER_API_KEY`: Your Twitter API key for the Twitter API.io service
-- `TWITTER_API_URL`: Twitter API base URL
+- `TWITTER_API_KEY`: Read key issued by the service at `TWITTER_API_URL`
+- `TWITTER_API_URL`: Trusted HTTPS base URL for profile, follower and recent tweet reads
 - `TWITTER_CONSUMER_KEY`: Twitter consumer key for OAuth
 - `TWITTER_CONSUMER_SECRET`: Twitter consumer secret for OAuth
 - `TWITTER_OAUTH_TOKEN`: Twitter OAuth token
@@ -82,11 +82,16 @@ trustbot/
 - `BOT_USERNAME`: Your bot's username (default: projectrugguard)
 - `OPENROUTER_API_KEY`: OpenRouter API key for LLM-powered analysis
 
-### Twitter API.io service setup
-1. Signup on [twitter api.io](https://twitterapi.io/)
-2. Go to twitter filter rules
-3. Add a rule with tag as @user and value as @yourTwitterBotName with Interval(30 seconds is good)
-4. Then add the webhook url, where you want to receive events
+### Read API and incoming events
+
+[TwitterAPI.io](https://twitterapi.io/) has shut down (HTTP 410). Set the read
+URL and its matching key together before restarting. Do not reuse a key from
+another service. The topic analyzer reads one page of `/twitter/user/last_tweets`
+and keeps up to 20 non-replies. A provider may bill for the entire page.
+
+The read URL does not configure incoming events. The old filter rule setup is
+unavailable. A separate event source must deliver the expected mention payload
+to `/api/v1/webhook/twitter`. Sending replies still uses Twitter OAuth.
 
 ### Twitter API Setup
 
